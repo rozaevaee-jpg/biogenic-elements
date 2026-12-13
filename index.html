@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biogenic Elements — Trainer (Shuffled)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#16213e;min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center}
+  .wrap{max-width:760px;width:100%}
+  header{background:#0f3460;color:#fff;padding:18px 22px;border-radius:14px 14px 0 0;text-align:center}
+  header h1{font-size:1.2rem;margin-bottom:4px}
+  header p{font-size:.78rem;opacity:.75}
+  .bar{background:#e0e0e0;height:8px;border-radius:4px;margin-top:12px;overflow:hidden}
+  .fill{height:100%;background:#e94560;width:0;transition:width .3s}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.8rem}
+  .score{background:#e94560;color:#fff;padding:3px 12px;border-radius:20px;font-weight:600}
+  main{background:#fff;padding:24px;border-radius:0 0 14px 14px;min-height:320px}
+  .qhead{display:flex;gap:10px;margin-bottom:16px}
+  .num{background:#0f3460;color:#fff;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font-size:.82rem;font-weight:700;flex-shrink:0}
+  .qtext{font-weight:600;font-size:.98rem;line-height:1.5}
+  .opt{display:flex;gap:10px;padding:10px 14px;border:2px solid #ddd;border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff;transition:.15s;user-select:none}
+  .opt:hover{border-color:#0f3460;background:#f0f4ff}
+  .opt.correct{border-color:#28a745;background:#e6f9ec}
+  .opt.wrong{border-color:#dc3545;background:#fde8ea}
+  .opt.disabled{cursor:default}
+  .opt .letter{font-weight:700;color:#0f3460;min-width:16px}
+  .opt .label{font-size:.89rem;line-height:1.4}
+  .expl{margin-top:14px;padding:12px 16px;background:#fff8e1;border-left:4px solid #ffc107;border-radius:0 8px 8px 0;font-size:.86rem;line-height:1.55;display:none}
+  .expl.show{display:block}
+  .expl b{color:#0f3460}
+  .nav{margin-top:18px;display:flex;justify-content:flex-end}
+  .btn{padding:10px 26px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;transition:.2s}
+  .btn-next{background:#0f3460;color:#fff}
+  .btn-next:hover{background:#1a4a8a}
+  .btn-next:disabled{background:#bbb;cursor:not-allowed}
+  .final{text-align:center;padding:20px 0}
+  .final h2{color:#0f3460;font-size:1.5rem;margin-bottom:10px}
+  .final .big{font-size:2.4rem;font-weight:700;color:#e94560;margin:14px 0}
+  .final p{color:#555;font-size:.92rem;margin-bottom:20px}
+  .btn-restart{background:#e94560;color:#fff}
+  .btn-restart:hover{background:#c73650}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧪 Biogenic Elements &amp; Complex Compounds</h1>
+    <p>Single-Choice Practice Trainer — shuffled each run</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="meta">
+      <span id="counter">Question 1 / 22</span>
+      <span class="score" id="score">Score: 0</span>
+    </div>
+  </header>
+  <main id="stage"></main>
+</div>
+
+<script>
+var Q = [
+{id:1,t:'Endemic goitre, an endemic disease in the Yaroslavl region, is caused by low content of the element in water',o:['Fe','Mn','Zn','I','F'],c:3,e:'The Yaroslavl region is an endemic area for iodine (I\u2082) and cobalt (Co) deficiency. Therefore, there is a danger of developing endemic goiter.'},
+{id:2,t:'NaCl solution used as isotonic has the concentration:',o:['0.15 %','1.5%','0.9%','0.01%','9%'],c:2,e:'0.9% physiological saline is used for intravenous infusions with large blood loss.'},
+{id:3,t:'Calcium ions in the blood affect:',o:['blood buffer capacity','acid-base balance','blood clotting','swelling of proteins','transport of carbohydrates'],c:2,e:'Calcium is needed for the regulation of the normal rhythm of heart contraction and the blood clotting process.'},
+{id:4,t:'Intracellular ions are',o:['Na\u207a, K\u207a','K\u207a, Mg\u00b2\u207a','Mg\u00b2\u207a, Na\u207a','K\u207a, Ca\u00b2\u207a','Ca\u00b2\u207a, Mg\u00b2\u207a'],c:1,e:'K\u207a and Mg\u00b2\u207a are intracellular ions (Na\u207a and Ca\u00b2\u207a are the main extracellular ions).'},
+{id:5,t:'The vital elements of group II A are',o:['Ca, Sr','Ba, Sr','Ca, Cs','Ca, Rb','Mg, Ca'],c:4,e:'The s-elements include elements of groups IA and IIA; among the s-elements the macronutrients are H, K, Na, Mg, Ca. Mg and Ca belong to group IIA.'},
+{id:6,t:'Ca ions 2+ do not take part in the process',o:['transmission of nerve impulses','blood clotting','muscle contraction','hydrolysis of ATP','regulation of osmotic pressure'],c:3,e:'ATP hydrolysis is linked to Mg\u00b2\u207a: Mg\u00b2\u207a ions form complexes with ATP and ADP, promoting their active hydrolysis.'},
+{id:7,t:'Indicate the elements that are organogens',o:['Mn, Cu, Zn, Co, Fe','Ca, Mg, Na, K, Cl, Fe','Na, K, Pb, Mg, Ca, Sr','O, C, H, N, P, S','Cl, F, Br, J, As, Sn'],c:3,e:'The organogens are O, C, H, N, P, S — s- and p-elements of small periods.'},
+{id:8,t:'Almagel is an enveloping and antacid agent. Its main component:',o:['Al(OH)\u2083','ZnSO\u2084','NaHCO\u2083','Ca(OH)\u2082','Pb(CH\u2083COO)\u2082'],c:0,e:'Almagel Al(OH)\u2083 (main component) is an antacid, enveloping agent.'},
+{id:9,t:'Nitrogen-containing medicinal product for the treatment of coronary heart disease',o:['ammonium chloride','sodium nitrite','nitroglycerin','carbogen','almagel'],c:2,e:'Nitroglycerin is used for coronary heart disease.'},
+{id:10,t:'Under the influence of nitrites, iron +2 in hemoglobin turns into iron +3, forming',o:['carboxyhemoglobin','oxyhemoglobin','myoglobin','nitroso compounds','methemoglobin'],c:4,e:'Nitrites convert hemoglobin to methemoglobin, oxidizing Fe\u00b2\u207a to Fe\u00b3\u207a. Methemoglobin is unable to carry oxygen.'},
+{id:11,t:'The toxicity of lead ions in the body lies in the fact that they bind a functional group in the active centers of enzymes:',o:['-OH','-SH','-NH\u2082','-COOH','-C=O'],c:1,e:'Lead ions bind in the active centers of enzymes of the -SH group, which causes protein denaturation.'},
+{id:12,t:'How compounds are used as sedatives in medicine',o:['NaCl, KCl','NaHCO\u2083, Al(OH)\u2083','K\u2082SO\u2084, Na\u2082SO\u2084','NaBr, KBr','ZnSO\u2084, AgNO\u2083'],c:3,e:'KEGG DRUG lists Sodium bromide as "Sedative-hypnotic"; PubMed notes "Potassium bromide is used as a sedative and an anti-epileptic drug."'},
+{id:13,t:'Chlorine ions in the human body affect',o:['protein metabolism','water-salt metabolism','nitrogen metabolism','fat metabolism','biosynthesis of hormones'],c:1,e:'Electrolytes (including Cl\u207b) regulate osmotic pressure, acid-base balance and water-salt metabolism.'},
+{id:14,t:'The d-element is involved in hematopoietic processes',o:['Ag','Mn','Li','Cr','V'],c:3,e:'Chromium participates in hematopoietic processes.'},
+{id:15,t:'Endemic goiter, accompanied by hypofunction of the thyroid gland, occurs when',o:['lack of iodine in food and water','excess iodine in food and water','excess manganese in food and water','excess chlorine in food and water','lack of arsenic in food and water'],c:0,e:'Endemic goiter is caused by a lack of iodine in food and water.'},
+{id:16,t:'The d-element is involved in the reproductive function',o:['V','Cr','Fe','Mn','Ag'],c:3,e:'Manganese participates in the growth and maintenance of reproductive function.'},
+{id:17,t:'The difference between cytochromes and hemoglobin is that the work of cytochromes is based on',o:['transfer of oxygen from cells to the lungs','maintaining the supply of oxygen in the muscles','decomposition of hydrogen peroxide','transfer of electrons from Fe\u00b2\u207a to Fe\u00b3\u207a','interaction with oxygen'],c:3,e:'The work of cytochromes is based on electron transfer from Fe\u00b2\u207a to Fe\u00b3\u207a.'},
+{id:18,t:'In vitamin B\u2081\u2082 the complexing agent is the ion',o:['iron','nickel','molybdenum','copper','cobalt'],c:4,e:'In cyanocobalamin (vitamin B\u2081\u2082) the complexing agent is Co\u00b3\u207a with a coordination number of 6.'},
+{id:19,t:'Catalase contains a d element',o:['nickel','cobalt','iron','silver','chromium'],c:2,e:'Iron is part of hemoglobin, catalase and cytochromes.'},
+{id:20,t:'d is an element that promotes the oxidation of purines in the body.',o:['chromium','molybdenum','manganese','copper','silver'],c:1,e:'Molybdenum promotes the oxidation of purines in the body.'},
+{id:21,t:'The oxidation process with the help of cytochromes produces a by-product that, in high concentrations, is detrimental to all living things:',o:['ozone','carbon monoxide (II)','hydrogen peroxide','radical OH','atomic oxygen'],c:2,e:'The by-product is hydrogen peroxide H\u2082O\u2082; the enzyme catalase breaks it down into water and oxygen.'},
+{id:22,t:'In hemoglobin, iron exhibits an oxidation state',o:['+2','+3','+6','+8','variable +2 and +3'],c:0,e:'In hemoglobin iron has a constant oxidation state of +2.'}
+];
+
+var order = [];      // shuffled question order
+var current = 0;
+var answers = [];    // chosen option index for each question (in shuffled order)
+var answered = false;
+
+/* Fisher–Yates shuffle */
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+/* Build a shuffled copy of the questions, with shuffled options */
+function buildShuffledQuiz(){
+  order = shuffle(Q).map(function(q){
+    // create pairs [text, originalIndex] and shuffle them
+    var pairs = q.o.map(function(text, idx){ return {text: text, idx: idx}; });
+    pairs = shuffle(pairs);
+    return {
+      id: q.id,
+      t: q.t,
+      e: q.e,
+      o: pairs.map(function(p){ return p.text; }),
+      c: pairs.map(function(p){ return p.idx; }).indexOf(q.c) // new position of correct answer
+    };
+  });
+}
+
+function startQuiz(){
+  buildShuffledQuiz();
+  current = 0;
+  answers = [];
+  answered = false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = order[current];
+  var stage = document.getElementById('stage');
+  var html = '';
+  html += '<div class="qhead"><span class="num">'+(current+1)+'</span><span class="qtext">'+q.t+'</span></div>';
+  q.o.forEach(function(opt, i){
+    html += '<div class="opt" data-i="'+i+'" id="opt'+i+'">';
+    html += '<span class="letter">'+String.fromCharCode(65+i)+'.</span>';
+    html += '<span class="label">'+opt+'</span>';
+    html += '</div>';
+  });
+  html += '<div class="expl" id="expl"><b>Explanation:</b> '+q.e+'</div>';
+  html += '<div class="nav"><button class="btn btn-next" id="nextBtn" disabled>'+(current===order.length-1?'Finish':'Next →')+'</button></div>';
+  stage.innerHTML = html;
+
+  var opts = stage.querySelectorAll('.opt');
+  for(var k=0;k<opts.length;k++){
+    (function(opt){
+      opt.addEventListener('click', function(){
+        if(answered) return;
+        answered = true;
+        var chosen = parseInt(opt.getAttribute('data-i'));
+        answers.push(chosen);
+        reveal(chosen);
+      });
+    })(opts[k]);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(current < order.length - 1){
+      current++;
+      answered = false;
+      renderQuestion();
+    } else {
+      renderFinal();
+    }
+  });
+
+  updateHeader();
+}
+
+function reveal(chosen){
+  var q = order[current];
+  var opts = document.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].classList.add('disabled');
+    var idx = parseInt(opts[i].getAttribute('data-i'));
+    if(idx === q.c) opts[i].classList.add('correct');
+    else if(idx === chosen) opts[i].classList.add('wrong');
+  }
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+  updateHeader();
+}
+
+function updateHeader(){
+  document.getElementById('counter').textContent = 'Question '+(current+1)+' / '+order.length;
+  var correct = 0;
+  for(var i=0;i<answers.length;i++){
+    if(answers[i] === order[i].c) correct++;
+  }
+  document.getElementById('score').textContent = 'Score: '+correct+' / '+answers.length;
+  var pct = ((current + (answered?1:0)) / order.length) * 100;
+  document.getElementById('fill').style.width = pct+'%';
+}
+
+function renderFinal(){
+  var correct = 0;
+  for(var i=0;i<answers.length;i++){
+    if(answers[i] === order[i].c) correct++;
+  }
+  var pct = Math.round((correct/order.length)*100);
+  var msg = pct >= 90 ? 'Excellent! 🎉' : pct >= 70 ? 'Good job! 👍' : pct >= 50 ? 'Keep practicing. 📚' : 'Review the lectures. 🔁';
+  var stage = document.getElementById('stage');
+  stage.innerHTML =
+    '<div class="final">'+
+      '<h2>Quiz Complete</h2>'+
+      '<div class="big">'+correct+' / '+order.length+'</div>'+
+      '<p>'+pct+'% correct — '+msg+'</p>'+
+      '<button class="btn btn-restart" onclick="startQuiz()">🔄 Restart Quiz (reshuffle)</button>'+
+    '</div>';
+  document.getElementById('counter').textContent = 'Completed';
+  document.getElementById('score').textContent = 'Score: '+correct+' / '+order.length;
+  document.getElementById('fill').style.width = '100%';
+}
+
+startQuiz();
+</script>
+</body>
+</html>
